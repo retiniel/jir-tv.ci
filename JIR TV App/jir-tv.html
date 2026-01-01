@@ -1,0 +1,218 @@
+<!-- JIR TV - Page d'accueil Netflix-like -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JIR TV - Accueil</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="jir-tv.js"></script>
+</head>
+<body>
+  <div id="jir-app">
+    <!-- HEADER -->
+    <header id="jir-header">
+      <div class="logo">
+        <img src="/assets/jir-logo.svg" alt="JIR TV Logo">
+        <h1>JIR TV</h1>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#landing" class="jir-nav-btn active" data-section="landing" id="nav-accueil" data-action="show-section">Accueil</a></li>
+          <li><a href="#catalogue-films" class="jir-nav-btn" data-section="catalogue-films" id="nav-films" data-action="show-section">Films</a></li>
+          <li><a href="#catalogue-series" class="jir-nav-btn" data-section="catalogue-series" id="nav-series" data-action="show-section">Séries</a></li>
+          <li><a href="#jir-originals" class="jir-nav-btn" data-section="jir-originals" id="nav-originals" data-action="show-section">JIR Originals</a></li>
+        </ul>
+      </nav>
+      <div class="user-actions">
+        <button id="btn-search" data-action="show-section" data-section="recherche">Recherche</button>
+        <button id="btn-profile" data-action="show-section" data-section="profil-utilisateur">Mon Profil</button>
+      </div>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside id="jir-sidebar">
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="#catalogue-films" class="jir-nav-btn" data-section="catalogue-films" id="side-films" data-action="show-section">Films</a></li>
+          <li><a href="#catalogue-series" class="jir-nav-btn" data-section="catalogue-series" id="side-series" data-action="show-section">Séries</a></li>
+          <li><a href="#jir-originals" class="jir-nav-btn" data-section="jir-originals" id="side-originals" data-action="show-section">JIR Originals</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="jir-main">
+      <!-- DEMO INTERFACE NETFLIX-LIKE (nouvelle page) -->
+      <section id="netflix-demo" class="jir-section" style="display:none;">
+        <div style="position:relative;min-height:340px;background:#181818;">
+          <img src="/assets/stranger-things-bg.jpg" alt="Stranger Things" style="width:100%;height:340px;object-fit:cover;filter:brightness(0.7);border-radius:10px 10px 0 0;"/>
+          <div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2.5rem 2.5rem;z-index:2;">
+            <span style="color:#e50914;font-weight:700;letter-spacing:2px;font-size:1.1rem;">N SERIES</span>
+            <h2 style="color:#fff;font-size:2.5rem;font-weight:900;text-shadow:0 2px 12px #000a;">STRANGER THINGS</h2>
+            <p style="color:#fff;font-size:1.1rem;max-width:600px;">When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and a strange little girl.</p>
+            <div style="margin-top:1.5rem;display:flex;gap:1rem;">
+              <button style="background:#fff;color:#181818;font-weight:700;padding:0.7rem 2.2rem;border-radius:6px;font-size:1.1rem;cursor:pointer;">Play</button>
+              <button style="background:#232323;color:#fff;font-weight:700;padding:0.7rem 2.2rem;border-radius:6px;font-size:1.1rem;cursor:pointer;border:1.5px solid #fff;">My List</button>
+            </div>
+          </div>
+        </div>
+        <div style="padding:2rem 2.5rem 1.5rem 2.5rem;">
+          <div style="display:flex;gap:0.7rem;overflow-x:auto;">
+            <img src="/assets/cover-murdermystery.jpg" alt="Murder Mystery" style="min-width:120px;max-width:140px;border-radius:8px;object-fit:cover;box-shadow:0 2px 8px #0002;"/>
+            <img src="/assets/cover-ourplanet.jpg" alt="Our Planet" style="min-width:120px;max-width:140px;border-radius:8px;object-fit:cover;box-shadow:0 2px 8px #0002;"/>
+            <img src="/assets/cover-tidyingup.jpg" alt="Tidying Up" style="min-width:120px;max-width:140px;border-radius:8px;object-fit:cover;box-shadow:0 2px 8px #0002;"/>
+            <img src="/assets/cover-deadtome.jpg" alt="Dead to Me" style="min-width:120px;max-width:140px;border-radius:8px;object-fit:cover;box-shadow:0 2px 8px #0002;"/>
+            <img src="/assets/cover-raisingdion.jpg" alt="Raising Dion" style="min-width:120px;max-width:140px;border-radius:8px;object-fit:cover;box-shadow:0 2px 8px #0002;"/>
+            <img src="/assets/cover-growing.jpg" alt="Growing" style="min-width:120px;max-width:140px;border-radius:8px;object-fit:cover;box-shadow:0 2px 8px #0002;"/>
+            <img src="/assets/cover-irishman.jpg" alt="The Irishman" style="min-width:120px;max-width:140px;border-radius:8px;object-fit:cover;box-shadow:0 2px 8px #0002;"/>
+            <img src="/assets/cover-homecoming.jpg" alt="Homecoming" style="min-width:120px;max-width:140px;border-radius:8px;object-fit:cover;box-shadow:0 2px 8px #0002;"/>
+          </div>
+        </div>
+      </section>
+        <!-- HERO PRINCIPAL dynamique (rempli par JS/API) -->
+        <div class="landing-hero-main">
+          <div class="hero-main-img-container">
+            <div class="hero-main-bgvideo-container" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;">
+              <video src="/video/t%C3%A9l%C3%A9charger%20(19).mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;opacity:0.32;"></video>
+            </div>
+            <video id="hero-main-video" src="/video/WILSON%20-%20LE%20MONDE%20DOIT%20SAVOIR%20(CLIP%20OFFICIEL)%20(VERSION%20ACOUSTIQUE).mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;min-height:320px;max-height:420px;display:block;position:relative;z-index:1;"></video>
+            <div class="hero-main-overlay" style="z-index:2;"></div>
+          </div>
+          <div class="hero-main-content">
+            <h2 id="hero-main-title">The Crown</h2>
+            <p id="hero-main-desc">
+              Découvrez JIR TV, la plateforme panafricaine de streaming. Films, séries, podcasts, vidéos courtes et live streaming. Abonnez-vous et profitez d’un contenu exclusif, local et international.
+            </p>
+            <div class="hero-main-actions">
+              <button id="hero-main-watch" data-action="watch-hero">Regarder</button>
+              <button id="hero-main-add" data-action="add-hero">+ Ma Liste</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features dynamiques -->
+        <div class="landing-features">
+          <ul>
+            <li>Catalogue riche et varié</li>
+            <li>Contenus originaux africains</li>
+            <li>Monétisation pour créateurs</li>
+            <li>Paiements mobiles (Orange Money, MTN, Wave)</li>
+            <li>Interface moderne et intuitive</li>
+          </ul>
+        </div>
+
+        <!-- Grille de contenus dynamiques -->
+        <h3 style="margin-bottom:1rem;">Populaire sur JIR TV</h3>
+        <div class="content-grid">
+          <div class="content-card" id="card-paulyvesettien">
+            <video id="preview-paulyvesettien" src="/video/Ma%20Copine%20Jalouse.mp4" muted playsinline preload="metadata" style="width:100%;border-radius:10px;object-fit:cover;min-height:140px;max-height:180px;background:#000;" poster="/assets/cover-paulyvesettien.jpg"></video>
+            <h4>Des créations de @paulyvesettien</h4>
+            <span>Ma Copine Jalouse</span>
+            <button data-video="/video/Ma%20Copine%20Jalouse.mp4" data-action="open-paulyvesettien">Regarder</button>
+          </div>
+                      <!-- INTERFACE LECTURE AVANCÉE (YouTube-like) -->
+                      <div id="player-paulyvesettien" class="modal" style="display:none;z-index:3000;align-items:flex-start;justify-content:center;">
+                        <div class="modal-content" style="max-width:900px;width:98vw;padding:0;overflow:visible;background:#181818;box-shadow:0 8px 32px #000a;">
+                          <div style="display:flex;flex-direction:column;align-items:stretch;">
+                            <video id="full-paulyvesettien" src="/video/Ma%20Copine%20Jalouse.mp4" controls style="width:100%;max-height:60vh;background:#000;border-radius:10px 10px 0 0;"></video>
+                            <div style="padding:1.2rem 1.5rem 0.5rem 1.5rem;display:flex;align-items:center;gap:1.2rem;">
+                              <img src="/assets/paulyvesettien.jpg" alt="@paulyvesettien" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #e50914;">
+                              <div>
+                                <h4 style="margin:0 0 0.2rem 0;color:#fff;font-size:1.2rem;">Des créations de @paulyvesettien</h4>
+                                <span style="color:#e50914;font-weight:500;">Ma Copine Jalouse</span>
+                                <p style="color:#ccc;font-size:0.98rem;margin:0.5rem 0 0 0;">Une comédie romantique par Paul Yves Ettien. Découvrez la série et d'autres vidéos du créateur.</p>
+                              </div>
+                            </div>
+                            <div style="padding:1.2rem 1.5rem 1.5rem 1.5rem;">
+                              <h5 style="color:#fff;margin-bottom:0.7rem;">Autres vidéos de @paulyvesettien</h5>
+                              <div id="playlist-paulyvesettien" style="display:flex;gap:1rem;overflow-x:auto;"></div>
+                            </div>
+                            <button id="close-paulyvesettien" style="width:100%;padding:1rem;background:#e50914;color:#fff;font-weight:700;border:none;border-radius:0 0 10px 10px;cursor:pointer;">Fermer</button>
+                          </div>
+                        </div>
+                      </div>
+                <!-- INTERFACE LECTURE AVANCÉE (YouTube-like) -->
+                <div id="player-paulyvesettien" class="modal" style="display:none;z-index:3000;align-items:flex-start;justify-content:center;">
+                  <div class="modal-content" style="max-width:900px;width:98vw;padding:0;overflow:visible;background:#181818;box-shadow:0 8px 32px #000a;">
+                    <div style="display:flex;flex-direction:column;align-items:stretch;">
+                      <video id="full-paulyvesettien" src="/video/Ma%20Copine%20Jalouse.mp4" controls style="width:100%;max-height:60vh;background:#000;border-radius:10px 10px 0 0;"></video>
+                      <div style="padding:1.2rem 1.5rem 0.5rem 1.5rem;display:flex;align-items:center;gap:1.2rem;">
+                        <img src="/assets/paulyvesettien.jpg" alt="@paulyvesettien" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #e50914;">
+                        <div>
+                          <h4 style="margin:0 0 0.2rem 0;color:#fff;font-size:1.2rem;">Des créations de @paulyvesettien</h4>
+                          <span style="color:#e50914;font-weight:500;">Ma Copine Jalouse</span>
+                          <p style="color:#ccc;font-size:0.98rem;margin:0.5rem 0 0 0;">Une comédie romantique par Paul Yves Ettien. Découvrez la série et d'autres vidéos du créateur.</p>
+                        </div>
+                      </div>
+                      <div style="padding:1.2rem 1.5rem 1.5rem 1.5rem;">
+                        <h5 style="color:#fff;margin-bottom:0.7rem;">Autres vidéos de @paulyvesettien</h5>
+                        <div id="playlist-paulyvesettien" style="display:flex;gap:1rem;overflow-x:auto;"></div>
+                      </div>
+                      <button id="close-paulyvesettien" style="width:100%;padding:1rem;background:#e50914;color:#fff;font-weight:700;border:none;border-radius:0 0 10px 10px;cursor:pointer;">Fermer</button>
+                    </div>
+                  </div>
+                </div>
+          <div class="content-card">
+            <img src="/assets/cover-chernobyl.jpg" alt="Chernobyl">
+            <h4>Chernobyl</h4>
+            <span>Mini-série</span>
+            <button data-video="/video/chernobyl.mp4">Regarder</button>
+          </div>
+          <div class="content-card">
+            <img src="/assets/cover-rickmorty.jpg" alt="Rick and Morty">
+            <h4>Rick and Morty</h4>
+            <span>Animation</span>
+            <button data-video="/video/rickmorty.mp4">Regarder</button>
+          </div>
+          <div class="content-card">
+            <img src="/assets/cover-blackpanther.jpg" alt="Black Panther">
+            <h4>Black Panther</h4>
+            <span>Action</span>
+            <button data-video="/video/blackpanther.mp4">Regarder</button>
+          </div>
+        </div>
+
+        <!-- Témoignages dynamiques -->
+        <div class="landing-testimonials">
+          <div class="testimonial">
+            <p>“JIR TV révolutionne le streaming en Afrique !”</p>
+            <span>- Fatou, Dakar</span>
+          </div>
+          <div class="testimonial">
+            <p>“Enfin une plateforme qui valorise nos créateurs.”</p>
+            <span>- Jean, Abidjan</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="jir-footer">
+      <div class="footer-links">
+        <a href="#cgu-confidentialite">CGU & Confidentialité</a>
+        <a href="#support">Support</a>
+        <a href="#landing">Accueil</a>
+      </div>
+      <div class="footer-copyright">
+        <span>&copy; 2026 JIR TV. Tous droits réservés.</span>
+      </div>
+    </footer>
+
+    <!-- MODALS / OVERLAYS -->
+    <div id="jir-modals">
+      <!-- Modal : Vidéo dynamique -->
+      <div class="modal" id="modal-video" style="display:none;">
+        <div class="modal-content" style="max-width:700px;padding:0;overflow:hidden;">
+          <video id="modal-video-player" controls autoplay style="width:100%;height:auto;max-height:70vh;background:#000;border-radius:10px 10px 0 0;"></video>
+          <button id="modal-video-close" style="width:100%;padding:1rem;background:#e50914;color:#fff;font-weight:700;border:none;border-radius:0 0 10px 10px;cursor:pointer;">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE AVANCÉE TYPE NETFLIX (générée dynamiquement par le JS) -->
+  <div id="modal-netflix" class="modal" style="display:none;z-index:4000;align-items:flex-start;justify-content:center;"></div>
+
+</body>
+</html>
